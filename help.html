@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Connect with professional mental health support. Find verified counselors, therapists, and emergency helplines.">
+    <title>Get Professional Help – MindMate</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .help-hero {
+            background: linear-gradient(135deg, hsl(210, 100%, 56%) 0%, hsl(260, 60%, 65%) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .emergency-banner {
+            background: linear-gradient(135deg, hsl(0, 85%, 65%) 0%, hsl(15, 85%, 60%) 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: var(--radius-2xl);
+            text-align: center;
+            margin: -3rem auto 3rem;
+            max-width: 900px;
+            box-shadow: var(--shadow-2xl);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+
+            0%,
+            100% {
+                box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 40px rgba(239, 68, 68, 0.6);
+            }
+        }
+
+        .helpline-card {
+            background: var(--color-white);
+            border-radius: var(--radius-2xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border-left: 6px solid var(--color-primary);
+            display: flex;
+            gap: 2rem;
+            align-items: start;
+            margin-bottom: 1.5rem;
+        }
+
+        .helpline-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .helpline-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+
+        .helpline-content {
+            flex: 1;
+        }
+
+        .helpline-content h3 {
+            font-family: var(--font-display);
+            color: var(--color-gray-800);
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .helpline-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .call-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+            margin-top: 1rem;
+        }
+
+        .call-button:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .resource-category {
+            margin: 4rem 0;
+        }
+
+        .professional-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+
+        .professional-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .professional-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--color-gray-800);
+            margin-bottom: 0.75rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-free {
+            background: linear-gradient(135deg, rgba(74, 222, 128, 0.2) 0%, rgba(74, 222, 128, 0.3) 100%);
+            color: var(--color-accent-green);
+        }
+
+        .badge-24-7 {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2) 0%, rgba(59, 130, 246, 0.3) 100%);
+            color: var(--color-primary);
+        }
+
+        .badge-multilingual {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(168, 85, 247, 0.3) 100%);
+            color: var(--color-accent-purple);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            border-left: 4px solid var(--color-primary);
+            margin: 2rem 0;
+        }
+
+        .info-box h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-family: var(--font-display);
+        }
+
+        @media (max-width: 768px) {
+            .helpline-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .helpline-number {
+                justify-content: center;
+            }
+
+            .emergency-banner {
+                margin: -2rem 1rem 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">🧠</div>
+                <span class="navbar-brand">MindMate</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="awareness.html" class="navbar-link">Awareness</a></li>
+                <li><a href="chat.html" class="navbar-link">Chat Support</a></li>
+                <li><a href="help.html" class="navbar-link active">Get Help</a></li>
+                <li><a href="selfcheck.html" class="navbar-link">Self-Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="help-hero">
+        <div class="container">
+            <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem;">
+                Professional Help & Support</h1>
+            <p style="font-size: 1.25rem; opacity: 0.95; max-width: 700px; margin: 0 auto;">You don't have to face this
+                alone. Connect with trained professionals who care.</p>
+        </div>
+    </section>
+
+    <!-- Emergency Banner -->
+    <div class="container">
+        <div class="emergency-banner">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem; font-family: var(--font-display);">🚨 In Crisis? Get
+                Immediate Help</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">If you're having thoughts of suicide or self-harm,
+                please reach out immediately. These services are available 24/7.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="tel:919820466726" class="btn btn-primary" style="font-size: 1.2rem;">📞 AASRA:
+                    91-9820466726</a>
+                <a href="tel:18602662345" class="btn btn-secondary" style="font-size: 1.2rem;">📞 Vandrevala:
+                    1860-2662-345</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="section">
+        <div class="container">
+            <!-- National Helplines -->
+            <div class="resource-category">
+                <div class="section-header">
+                    <h2 class="section-title">📞 National Mental Health Helplines</h2>
+                    <p class="section-subtitle">Free, confidential support available across India</p>
+                </div>
+
+                <div class="helpline-card">
+                    <div class="helpline-icon">💙</div>
+                    <div class="helpline-content">
+                        <h3>AASRA - Suicide Prevention</h3>
+                        <div class="helpline-number">
+                            <span>📞</span>
+                            <span>+91-9820466726</span>
+                        </div>
+                        <span class="badge badge-24-7">24/7 Available</span>
+                        <span class="badge badge-free">Free</span>
+                        <span class="badge badge-multilingual">English & Hindi</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">AASRA provides emotional support to
+                            people in distress and those at risk of suicide. All calls are handled by trained volunteers
+                            with compassion and care.</p>
+                        <a href="tel:919820466726" class="call-button">
+                            <span>📞</span>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="helpline-card" style="border-left-color: var(--color-accent-cool);">
+                    <div class="helpline-icon" style="background: var(--gradient-cool);">💚</div>
+                    <div class="helpline-content">
+                        <h3>Vandrevala Foundation</h3>
+                        <div class="helpline-number">
+                            <span>📞</span>
+                            <span>1860-2662-345</span>
+                        </div>
+                        <span class="badge badge-24-7">24/7 Available</span>
+                        <span class="badge badge-free">Free</span>
+                        <span class="badge badge-multilingual">Multiple Languages</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">Professional mental health support
+                            and crisis intervention. Offers counseling in multiple Indian languages including Hindi,
+                            English, Tamil, Telugu, and more.</p>
+                        <a href="tel:18602662345" class="call-button">
+                            <span>📞</span>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="helpline-card" style="border-left-color: var(--color-accent-yellow);">
+                    <div class="helpline-icon" style="background: var(--gradient-warm);">🌟</div>
+                    <div class="helpline-content">
+                        <h3>iCall - Psychosocial Helpline</h3>
+                        <div class="helpline-number">
+                            <span>📞</span>
+                            <span>9152987821</span>
+                        </div>
+                        <span class="badge badge-free">Free</span>
+                        <span class="badge badge-multilingual">English & Hindi</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);"><strong>Timings:</strong>
+                            Monday-Saturday, 8 AM - 10 PM</p>
+                        <p style="margin-top: 0.5rem; color: var(--color-gray-600);">A psychosocial helpline by TISS
+                            providing professional counseling services. Trained counselors help with stress, anxiety,
+                            depression, and relationship issues.</p>
+                        <a href="tel:9152987821" class="call-button">
+                            <span>📞</span>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="helpline-card" style="border-left-color: var(--color-accent-purple);">
+                    <div class="helpline-icon"
+                        style="background: linear-gradient(135deg, hsl(260, 60%, 65%) 0%, hsl(260, 60%, 75%) 100%);">💜
+                    </div>
+                    <div class="helpline-content">
+                        <h3>Mann Talks - Mental Health Awareness</h3>
+                        <div class="helpline-number">
+                            <span>📞</span>
+                            <span>8686139139</span>
+                        </div>
+                        <span class="badge badge-free">Free</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);"><strong>Timings:</strong> 10 AM - 6
+                            PM</p>
+                        <p style="margin-top: 0.5rem; color: var(--color-gray-600);">Provides mental health support and
+                            guidance. Helps connect you with appropriate resources and professionals for your specific
+                            needs.</p>
+                        <a href="tel:8686139139" class="call-button">
+                            <span>📞</span>
+                            <span>Call Now</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Online Resources -->
+            <div class="resource-category">
+                <div class="section-header">
+                    <h2 class="section-title">💻 Online Counseling Services</h2>
+                    <p class="section-subtitle">Professional therapy from the comfort of your home</p>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="professional-card">
+                        <h4>YourDOST</h4>
+                        <span class="badge badge-24-7">24/7 Chat</span>
+                        <span class="badge badge-free">Free Trial</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">Online emotional support platform
+                            with professional counselors. Offers chat, call, and video counseling options.</p>
+                        <p style="margin-top: 0.75rem; color: var(--color-primary); font-weight: 600;">🌐
+                            www.yourdost.com</p>
+                    </div>
+
+                    <div class="professional-card">
+                        <h4>BetterLYF</h4>
+                        <span class="badge badge-multilingual">Multiple Languages</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">Connect with verified therapists and
+                            counselors. Offers online therapy sessions tailored to your needs.</p>
+                        <p style="margin-top: 0.75rem; color: var(--color-primary); font-weight: 600;">🌐
+                            www.betterlyf.com</p>
+                    </div>
+
+                    <div class="professional-card">
+                        <h4>Practo Mental Wellness</h4>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">Book appointments with licensed
+                            psychiatrists and psychologists. Video consultation available.</p>
+                        <p style="margin-top: 0.75rem; color: var(--color-primary); font-weight: 600;">🌐 www.practo.com
+                        </p>
+                    </div>
+
+                    <div class="professional-card">
+                        <h4>MindPeers</h4>
+                        <span class="badge badge-multilingual">Multi-language</span>
+                        <p style="margin-top: 1rem; color: var(--color-gray-600);">Access to psychologists, therapists,
+                            and counselors specializing in various mental health areas.</p>
+                        <p style="margin-top: 0.75rem; color: var(--color-primary); font-weight: 600;">🌐
+                            www.mindpeers.co</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- When to Seek Help -->
+            <div class="resource-category">
+                <div class="section-header">
+                    <h2 class="section-title">🤔 When Should You Seek Professional Help?</h2>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">😔</div>
+                        <h3>Persistent Sadness</h3>
+                        <p>Feeling depressed or hopeless for more than two weeks, losing interest in activities you once
+                            enjoyed.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">😰</div>
+                        <h3>Overwhelming Anxiety</h3>
+                        <p>Constant worry, panic attacks, or anxiety that interferes with daily activities and
+                            relationships.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">🔄</div>
+                        <h3>Behavioral Changes</h3>
+                        <p>Significant changes in sleep, appetite, energy levels, or withdrawal from social activities.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">💭</div>
+                        <h3>Harmful Thoughts</h3>
+                        <p>Thoughts of self-harm, suicide, or hurting others. This requires immediate professional help.
+                        </p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">📚</div>
+                        <h3>Performance Decline</h3>
+                        <p>Struggling with school or work, difficulty concentrating, or significant drop in
+                            grades/performance.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon">❤️</div>
+                        <h3>Relationship Issues</h3>
+                        <p>Ongoing conflicts with family or friends, difficulty maintaining healthy relationships.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- What to Expect -->
+            <div class="info-box">
+                <h4>💡 What to Expect When You Call</h4>
+                <ul style="margin-top: 0.75rem; padding-left: 1.5rem; color: var(--color-gray-700);">
+                    <li style="margin-bottom: 0.5rem;"><strong>Confidentiality:</strong> Everything you share is
+                        completely confidential and private.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>No Judgment:</strong> Trained counselors provide a safe,
+                        non-judgmental space to talk.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Professional Support:</strong> You'll speak with trained
+                        mental health professionals.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Free Service:</strong> Most helplines are completely free
+                        to use.</li>
+                    <li style="margin-bottom: 0.5rem;"><strong>Immediate Help:</strong> Get support right away without
+                        waiting for appointments.</li>
+                </ul>
+            </div>
+
+            <!-- Call to Action -->
+            <div
+                style="background: var(--gradient-primary); padding: 3rem 2rem; border-radius: var(--radius-2xl); text-align: center; color: white; margin-top: 4rem; box-shadow: var(--shadow-xl);">
+                <h2 style="font-family: var(--font-display); font-size: 2rem; margin-bottom: 1rem;">Remember: Seeking
+                    Help is a Sign of Strength</h2>
+                <p style="font-size: 1.1rem; margin-bottom: 2rem; opacity: 0.95;">You deserve support. Taking the first
+                    step to reach out shows courage and self-awareness.</p>
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                    <a href="tel:919820466726" class="btn btn-primary">Call AASRA Now</a>
+                    <a href="chat.html" class="btn btn-secondary">Try Our Chatbot First</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MindMate</h3>
+                <p>Empowering rural youth with accessible mental health support and resources.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="awareness.html" class="footer-link">Mental Health Awareness</a></li>
+                    <li><a href="chat.html" class="footer-link">Chat Support</a></li>
+                    <li><a href="help.html" class="footer-link">Get Professional Help</a></li>
+                    <li><a href="selfcheck.html" class="footer-link">Self-Check Tool</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Emergency Helplines</a></li>
+                    <li><a href="#" class="footer-link">About Mental Health</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Emergency</h3>
+                <p style="color: var(--color-accent-warm); font-weight: 600; font-size: 1.1rem;">
+                    If you're in crisis, call:<br>
+                    📞 AASRA: 91-9820466726<br>
+                    📞 Vandrevala: 1860-2662-345
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MindMate | Supporting Mental Health in Rural Communities | Made with ❤️ for Youth</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                navbarMenu.classList.remove('active');
+            }
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = 'var(--shadow-lg)';
+            } else {
+                navbar.style.boxShadow = 'var(--shadow-md)';
+            }
+        });
+    </script>
+</body>
+
+</html>

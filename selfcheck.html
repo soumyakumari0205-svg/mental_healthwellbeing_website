@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Check your mental health and emotional wellbeing. Interactive self-assessment tools for stress, anxiety, and depression.">
+    <title>Mental Health Self-Check – MindMate</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .selfcheck-hero {
+            background: linear-gradient(135deg, hsl(45, 93%, 58%) 0%, hsl(350, 85%, 65%) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            color: white;
+        }
+
+        .assessment-container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .assessment-card {
+            background: var(--color-white);
+            border-radius: var(--radius-2xl);
+            padding: 3rem;
+            box-shadow: var(--shadow-xl);
+            margin-bottom: 2rem;
+        }
+
+        .assessment-card.hidden {
+            display: none;
+        }
+
+        .question-number {
+            font-size: 0.9rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-text {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-gray-800);
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            background: var(--color-gray-50);
+            border: 2px solid var(--color-gray-200);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem 2rem;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .option:hover {
+            background: var(--color-white);
+            border-color: var(--color-primary);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        .option-radio {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--color-gray-400);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-radio {
+            border-color: white;
+            background: white;
+        }
+
+        .option.selected .option-radio::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: var(--color-primary);
+            border-radius: 50%;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--color-gray-200);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width var(--transition-base);
+            border-radius: var(--radius-full);
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+
+        .results-container {
+            text-align: center;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 2rem auto;
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: var(--shadow-xl);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        .score-label {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-top: 0.5rem;
+        }
+
+        .result-card {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(59, 130, 246, 0.05) 100%);
+            border-left: 4px solid var(--color-primary);
+            padding: 2rem;
+            border-radius: var(--radius-xl);
+            margin: 2rem 0;
+            text-align: left;
+        }
+
+        .result-card h3 {
+            color: var(--color-primary);
+            font-family: var(--font-display);
+            margin-bottom: 1rem;
+        }
+
+        .recommendation {
+            background: var(--color-white);
+            padding: 1.5rem;
+            border-radius: var(--radius-lg);
+            margin: 1rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .recommendation h4 {
+            color: var(--color-gray-800);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .assessment-type-card {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            border-left: 6px solid var(--color-primary);
+        }
+
+        .assessment-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .assessment-type-card h3 {
+            font-family: var(--font-display);
+            color: var(--color-gray-800);
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .assessment-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .option {
+                padding: 1rem 1.5rem;
+                font-size: 1rem;
+            }
+
+            .score-circle {
+                width: 150px;
+                height: 150px;
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="navbar-logo">
+                <div class="logo-icon">🧠</div>
+                <span class="navbar-brand">MindMate</span>
+            </a>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
+            <ul class="navbar-menu" id="navbarMenu">
+                <li><a href="index.html" class="navbar-link">Home</a></li>
+                <li><a href="awareness.html" class="navbar-link">Awareness</a></li>
+                <li><a href="chat.html" class="navbar-link">Chat Support</a></li>
+                <li><a href="help.html" class="navbar-link">Get Help</a></li>
+                <li><a href="selfcheck.html" class="navbar-link active">Self-Check</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="selfcheck-hero">
+        <div class="container">
+            <h1 style="font-family: var(--font-display); font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 1rem;">
+                Mental Health Self-Check</h1>
+            <p style="font-size: 1.25rem; opacity: 0.95; max-width: 700px; margin: 0 auto;">Take a moment to check in
+                with yourself. This assessment can help you understand your current mental wellbeing.</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="assessment-container">
+        <!-- Selection Screen -->
+        <div id="selectionScreen">
+            <div class="section-header" style="margin-bottom: 3rem;">
+                <h2 class="section-title">Choose an Assessment</h2>
+                <p class="section-subtitle">Select which area you'd like to evaluate</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="assessment-type-card" onclick="startAssessment('stress')">
+                    <h3>😓 Stress Assessment</h3>
+                    <p style="color: var(--color-gray-600); margin-bottom: 1rem;">Evaluate your current stress levels
+                        and learn coping strategies.</p>
+                    <p style="color: var(--color-primary); font-weight: 600;">10 questions • 5 minutes</p>
+                </div>
+
+                <div class="assessment-type-card" onclick="startAssessment('anxiety')"
+                    style="border-left-color: var(--color-accent-cool);">
+                    <h3>😰 Anxiety Check</h3>
+                    <p style="color: var(--color-gray-600); margin-bottom: 1rem;">Assess anxiety symptoms and get
+                        personalized recommendations.</p>
+                    <p style="color: var(--color-accent-cool); font-weight: 600;">10 questions • 5 minutes</p>
+                </div>
+
+                <div class="assessment-type-card" onclick="startAssessment('mood')"
+                    style="border-left-color: var(--color-accent-warm);">
+                    <h3>😊 Mood & Wellbeing</h3>
+                    <p style="color: var(--color-gray-600); margin-bottom: 1rem;">Check your overall mood and emotional
+                        wellbeing.</p>
+                    <p style="color: var(--color-accent-warm); font-weight: 600;">10 questions • 5 minutes</p>
+                </div>
+            </div>
+
+            <div
+                style="background: rgba(251, 191, 36, 0.1); padding: 1.5rem; border-radius: var(--radius-lg); border-left: 4px solid var(--color-accent-yellow); margin-top: 3rem; text-align: center;">
+                <p style="margin: 0; color: var(--color-gray-700);"><strong>⚠️ Note:</strong> This is a self-assessment
+                    tool, not a diagnostic test. For professional evaluation, please consult a mental health
+                    professional. Visit our <a href="help.html"
+                        style="color: var(--color-primary); font-weight: 600;">Get Help</a> page for resources.</p>
+            </div>
+        </div>
+
+        <!-- Assessment Screen -->
+        <div id="assessmentScreen" class="assessment-card hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+
+            <div class="question-number" id="questionNumber">Question 1 of 10</div>
+            <div class="question-text" id="questionText"></div>
+
+            <div class="options-container" id="optionsContainer"></div>
+
+            <div class="nav-buttons">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()"
+                    style="opacity: 0.5; pointer-events: none;">← Previous</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()"
+                    style="opacity: 0.5; pointer-events: none;">Next →</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="assessment-card hidden">
+            <div class="results-container">
+                <h2
+                    style="font-family: var(--font-display); font-size: 2.5rem; color: var(--color-gray-800); margin-bottom: 1rem;">
+                    Your Results</h2>
+
+                <div class="score-circle" id="scoreCircle">
+                    <div id="scoreValue">0</div>
+                    <div class="score-label" id="scoreLabel">Low</div>
+                </div>
+
+                <div class="result-card" id="resultCard">
+                    <h3 id="resultTitle">Assessment Complete</h3>
+                    <p id="resultDescription"></p>
+                </div>
+
+                <div id="recommendationsContainer"></div>
+
+                <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="resetAssessment()">Take Another Assessment</button>
+                    <a href="help.html" class="btn btn-secondary">Find Professional Help</a>
+                    <a href="chat.html" class="btn btn-secondary">Talk to Chatbot</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Section -->
+    <section class="section" id="infoSection">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Understanding Your Mental Health</h2>
+            </div>
+
+            <div class="cards-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Regular Check-ins</h3>
+                    <p>Taking regular self-assessments helps you track your mental health over time and notice patterns.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Know Your Baseline</h3>
+                    <p>Understanding your normal state helps you recognize when something feels off and needs attention.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💪</div>
+                    <h3>Take Action Early</h3>
+                    <p>Early intervention can prevent small issues from becoming bigger problems. Don't wait to seek
+                        support.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Seek Support</h3>
+                    <p>If your results indicate concern, reaching out for professional help is a sign of strength, not
+                        weakness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>MindMate</h3>
+                <p>Empowering rural youth with accessible mental health support and resources.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="awareness.html" class="footer-link">Mental Health Awareness</a></li>
+                    <li><a href="chat.html" class="footer-link">Chat Support</a></li>
+                    <li><a href="help.html" class="footer-link">Get Professional Help</a></li>
+                    <li><a href="selfcheck.html" class="footer-link">Self-Check Tool</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="#" class="footer-link">Emergency Helplines</a></li>
+                    <li><a href="#" class="footer-link">About Mental Health</a></li>
+                    <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                    <li><a href="#" class="footer-link">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Emergency</h3>
+                <p style="color: var(--color-accent-warm); font-weight: 600; font-size: 1.1rem;">
+                    If you're in crisis, call:<br>
+                    📞 AASRA: 91-9820466726<br>
+                    📞 Vandrevala: 1860-2662-345
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 MindMate | Supporting Mental Health in Rural Communities | Made with ❤️ for Youth</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        // Assessment Data
+        const assessments = {
+            stress: {
+                title: "Stress Assessment",
+                questions: [
+                    { text: "In the past week, how often have you felt overwhelmed by your responsibilities?", options: ["Never", "Rarely", "Sometimes", "Often", "Very Often"] },
+                    { text: "How often do you feel unable to control important things in your life?", options: ["Never", "Rarely", "Sometimes", "Often", "Very Often"] },
+                    { text: "How often have you felt confident about your ability to handle personal problems?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How often have you felt that things were going your way?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How often have you found that you could not cope with all the things you had to do?", options: ["Never", "Rarely", "Sometimes", "Often", "Very Often"] },
+                    { text: "How often have you been able to control irritations in your life?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How often have you felt that you were on top of things?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How often have you been angered because of things outside your control?", options: ["Never", "Rarely", "Sometimes", "Often", "Very Often"] },
+                    { text: "How often have you felt difficulties were piling up so high you could not overcome them?", options: ["Never", "Rarely", "Sometimes", "Often", "Very Often"] },
+                    { text: "How well are you sleeping at night?", options: ["Very Well", "Well", "Okay", "Poorly", "Very Poorly"] }
+                ]
+            },
+            anxiety: {
+                title: "Anxiety Check",
+                questions: [
+                    { text: "How often have you been feeling nervous, anxious, or on edge?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you been unable to stop or control worrying?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often do you worry too much about different things?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you had trouble relaxing?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you been so restless that it's hard to sit still?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you become easily annoyed or irritable?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you felt afraid as if something awful might happen?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "Do you experience physical symptoms like rapid heartbeat or sweating when anxious?", options: ["Never", "Rarely", "Sometimes", "Often"] },
+                    { text: "How much does anxiety interfere with your daily activities?", options: ["Not at all", "Slightly", "Moderately", "Severely"] },
+                    { text: "Do you avoid certain situations because they make you anxious?", options: ["Never", "Rarely", "Sometimes", "Often"] }
+                ]
+            },
+            mood: {
+                title: "Mood & Wellbeing",
+                questions: [
+                    { text: "How often have you felt little interest or pleasure in doing things?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How often have you felt down, depressed, or hopeless?", options: ["Not at all", "Several days", "More than half the days", "Nearly every day"] },
+                    { text: "How would you rate your energy levels lately?", options: ["Very High", "Good", "Average", "Low", "Very Low"] },
+                    { text: "How satisfied are you with your life right now?", options: ["Very Satisfied", "Satisfied", "Neutral", "Dissatisfied", "Very Dissatisfied"] },
+                    { text: "How often do you feel hopeful about the future?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How is your appetite been lately?", options: ["Very Good", "Good", "Normal", "Poor", "Very Poor"] },
+                    { text: "How often do you feel good about yourself?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "How well are you able to concentrate on tasks?", options: ["Very Well", "Well", "Okay", "Poorly", "Very Poorly"] },
+                    { text: "How often do you enjoy spending time with friends or family?", options: ["Very Often", "Often", "Sometimes", "Rarely", "Never"] },
+                    { text: "Overall, how would you rate your mental wellbeing?", options: ["Excellent", "Good", "Fair", "Poor", "Very Poor"] }
+                ]
+            }
+        };
+
+        let currentAssessment = null;
+        let currentQuestion = 0;
+        let answers = [];
+
+        function startAssessment(type) {
+            currentAssessment = type;
+            currentQuestion = 0;
+            answers = [];
+
+            document.getElementById('selectionScreen').classList.add('hidden');
+            document.getElementById('assessmentScreen').classList.remove('hidden');
+            document.getElementById('infoSection').style.display = 'none';
+
+            showQuestion();
+        }
+
+        function showQuestion() {
+            const assessment = assessments[currentAssessment];
+            const question = assessment.questions[currentQuestion];
+
+            document.getElementById('questionNumber').textContent = `Question ${currentQuestion + 1} of ${assessment.questions.length}`;
+            document.getElementById('questionText').textContent = question.text;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            question.options.forEach((option, index) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option' + (answers[currentQuestion] === index ? ' selected' : '');
+                optionDiv.onclick = () => selectOption(index);
+                optionDiv.innerHTML = `
+                    <div class="option-radio"></div>
+                    <span>${option}</span>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            // Update progress
+            const progress = ((currentQuestion + 1) / assessment.questions.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+
+            // Update button states
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+
+            if (currentQuestion === 0) {
+                prevBtn.style.opacity = '0.5';
+                prevBtn.style.pointerEvents = 'none';
+            } else {
+                prevBtn.style.opacity = '1';
+                prevBtn.style.pointerEvents = 'auto';
+            }
+
+            if (answers[currentQuestion] !== undefined) {
+                nextBtn.style.opacity = '1';
+                nextBtn.style.pointerEvents = 'auto';
+                if (currentQuestion === assessment.questions.length - 1) {
+                    nextBtn.innerHTML = '<span>View Results →</span>';
+                }
+            } else {
+                nextBtn.style.opacity = '0.5';
+                nextBtn.style.pointerEvents = 'none';
+            }
+        }
+
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+            showQuestion();
+        }
+
+        function nextQuestion() {
+            const assessment = assessments[currentAssessment];
+
+            if (currentQuestion < assessment.questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        function showResults() {
+            const totalQuestions = assessments[currentAssessment].questions.length;
+            const maxScore = totalQuestions * 4; // Assuming 0-4 scoring
+            const score = answers.reduce((sum, answer) => sum + answer, 0);
+            const percentage = (score / maxScore) * 100;
+
+            document.getElementById('assessmentScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Animate score
+            let currentScore = 0;
+            const scoreInterval = setInterval(() => {
+                currentScore += 2;
+                if (currentScore >= percentage) {
+                    currentScore = Math.round(percentage);
+                    clearInterval(scoreInterval);
+                }
+                document.getElementById('scoreValue').textContent = currentScore + '%';
+            }, 20);
+
+            // Set color and label based on score
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreLabel = document.getElementById('scoreLabel');
+            const resultCard = document.getElementById('resultCard');
+            const resultTitle = document.getElementById('resultTitle');
+            const resultDescription = document.getElementById('resultDescription');
+
+            let level, color, title, description, recommendations;
+
+            if (percentage < 25) {
+                level = 'Low';
+                color = 'linear-gradient(135deg, #4ade80, #22c55e)';
+                title = 'Excellent Mental Wellbeing! 🌟';
+                description = 'Your results indicate very low levels of distress. You\'re doing a great job taking care of your mental health! Continue with your current self-care practices.';
+                recommendations = [
+                    { icon: '✅', title: 'Keep It Up', text: 'Continue your healthy habits and routines that support your wellbeing.' },
+                    { icon: '🎯', title: 'Stay Mindful', text: 'Practice regular check-ins with yourself to maintain awareness of your mental state.' },
+                    { icon: '🤝', title: 'Support Others', text: 'Consider supporting friends who might be struggling with their mental health.' }
+                ];
+            } else if (percentage < 50) {
+                level = 'Mild';
+                color = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
+                title = 'Mild Symptoms Detected 💛';
+                description = 'You\'re experiencing some symptoms that are worth addressing. This is quite common, and there are simple strategies that can help.';
+                recommendations = [
+                    { icon: '🧘', title: 'Practice Self-Care', text: 'Incorporate stress-reduction techniques like meditation, deep breathing, or yoga into your routine.' },
+                    { icon: '💬', title: 'Talk to Someone', text: 'Share your feelings with a trusted friend, family member, or try our chatbot support.' },
+                    { icon: '📝', title: 'Track Your Mood', text: 'Keep a journal to identify patterns and triggers for your symptoms.' }
+                ];
+            } else if (percentage < 75) {
+                level = 'Moderate';
+                color = 'linear-gradient(135deg, #fb923c, #f97316)';
+                title = 'Moderate Symptoms - Take Action 🧡';
+                description = 'Your results suggest moderate symptoms that could benefit from professional support. Consider reaching out to a counselor or therapist.';
+                recommendations = [
+                    { icon: '🏥', title: 'Seek Professional Help', text: 'Consider talking to a mental health professional. Visit our Get Help page for resources.' },
+                    { icon: '🤝', title: 'Build Support Network', text: 'Connect with supportive friends and family. Don\'t isolate yourself.' },
+                    { icon: '💪', title: 'Develop Coping Skills', text: 'Learn and practice healthy coping mechanisms for managing difficult emotions.' }
+                ];
+            } else {
+                level = 'Severe';
+                color = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                title = 'Significant Symptoms - Seek Help Now ❤️';
+                description = 'Your results indicate significant symptoms that require professional attention. Please reach out to a mental health professional or helpline as soon as possible.';
+                recommendations = [
+                    { icon: '🆘', title: 'Urgent: Contact Helpline', text: 'Call AASRA (91-9820466726) or Vandrevala (1860-2662-345) for immediate support.' },
+                    { icon: '👨‍⚕️', title: 'See a Professional', text: 'Schedule an appointment with a psychiatrist or psychologist as soon as possible.' },
+                    { icon: '🚨', title: 'Crisis Plan', text: 'If you\'re having thoughts of self-harm, please go to the nearest emergency room or call a crisis line immediately.' }
+                ];
+            }
+
+            scoreCircle.style.background = color;
+            scoreLabel.textContent = level;
+            resultTitle.textContent = title;
+            resultDescription.textContent = description;
+
+            // Add recommendations
+            const recommendationsContainer = document.getElementById('recommendationsContainer');
+            recommendationsContainer.innerHTML = '<h3 style="font-family: var(--font-display); color: var(--color-gray-800); margin: 2rem 0 1rem; font-size: 1.75rem;">Recommended Next Steps</h3>';
+
+            recommendations.forEach(rec => {
+                const recDiv = document.createElement('div');
+                recDiv.className = 'recommendation';
+                recDiv.innerHTML = `
+                    <h4>${rec.icon} ${rec.title}</h4>
+                    <p style="color: var(--color-gray-600); margin: 0;">${rec.text}</p>
+                `;
+                recommendationsContainer.appendChild(recDiv);
+            });
+        }
+
+        function resetAssessment() {
+            currentAssessment = null;
+            currentQuestion = 0;
+            answers = [];
+
+            document.getElementById('selectionScreen').classList.remove('hidden');
+            document.getElementById('resultsScreen').classList.add('hidden');
+            document.getElementById('infoSection').style.display = 'block';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar')) {
+                navbarMenu.classList.remove('active');
+            }
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 50) {
+                navbar.style.boxShadow = 'var(--shadow-lg)';
+            } else {
+                navbar.style.boxShadow = 'var(--shadow-md)';
+            }
+        });
+    </script>
+</body>
+
+</html>
